@@ -1,0 +1,85 @@
+<div id="online-exam">
+    <div class="qj-wrap" style="max-width: 900px;">
+        <div class="qj-page-head">
+            <div>
+                <span class="qj-eyebrow"><i></i> 错题复盘</span>
+                <h1 class="page-title">本次作答回顾</h1>
+                <p class="page-subtitle">以下为本次练习中答错的题目，建议对照解析重新梳理知识点。</p>
+            </div>
+            <a class="qj-btn qj-btn-ghost btn-sm" href="#!/wrongs"><i class="fa fa-bookmark-o"></i> 错题本</a>
+        </div>
+
+        <div class="qj-exam-main" style="margin-bottom: 22px;" ng-repeat="item in results">
+            <div class="qj-exam-head">
+                <div>
+                    <h2 style="font-size: 20px;">
+                        <span class="qj-q-index" style="vertical-align: 2px;" ng-bind="item.question.number"></span>
+                        <span ng-bind="item.question.type"></span>
+                    </h2>
+                    <p>请对照正确答案检查你的作答</p>
+                </div>
+                <span class="qj-chip qj-chip-amber"><i class="fa fa-times"></i> 答错</span>
+            </div>
+
+            <div class="qj-question" ng-show="item.question.type == '选择题'">
+                <h3 class="qj-question-title"><span ng-bind="item.question.title"></span></h3>
+                <div class="form-group">
+                    <label class="radio-inline" for="optionA{{item.question.number}}">
+                        <input type="radio" name="option{{item.question.number}}" id="optionA{{item.question.number}}" value="optionA" ng-model="item.answerQuestion.answer" disabled>
+                        <strong>A</strong><span ng-bind="item.question.optionA"></span>
+                    </label>
+                    <label class="radio-inline" for="optionB{{item.question.number}}">
+                        <input type="radio" name="option{{item.question.number}}" id="optionB{{item.question.number}}" value="optionB" ng-model="item.answerQuestion.answer" disabled>
+                        <strong>B</strong><span ng-bind="item.question.optionB"></span>
+                    </label>
+                    <label class="radio-inline" for="optionC{{item.question.number}}">
+                        <input type="radio" name="option{{item.question.number}}" id="optionC{{item.question.number}}" value="optionC" ng-model="item.answerQuestion.answer" disabled>
+                        <strong>C</strong><span ng-bind="item.question.optionC"></span>
+                    </label>
+                    <label class="radio-inline" for="optionD{{item.question.number}}">
+                        <input type="radio" name="option{{item.question.number}}" id="optionD{{item.question.number}}" value="optionD" ng-model="item.answerQuestion.answer" disabled>
+                        <strong>D</strong><span ng-bind="item.question.optionD"></span>
+                    </label>
+                </div>
+                <div class="right-answer">
+                    <label class="control-label">正确答案</label>
+                    <p ng-show="item.question.answer=='optionA'">选项 A</p>
+                    <p ng-show="item.question.answer=='optionB'">选项 B</p>
+                    <p ng-show="item.question.answer=='optionC'">选项 C</p>
+                    <p ng-show="item.question.answer=='optionD'">选项 D</p>
+                    <label class="control-label" style="margin-top: 10px;">答案解析</label>
+                    <p ng-bind="item.question.analysis"></p>
+                </div>
+            </div>
+
+            <div class="qj-question" ng-show="item.question.type == '简答题'">
+                <div class="row">
+                    <div class="col-sm-9">
+                        <h3 class="qj-question-title">
+                            <span ng-bind="item.question.title"></span>
+                            <span class="qj-chip qj-chip-amber" style="margin-left: 8px; vertical-align: 2px;"><span ng-bind="item.question.score"></span> 分</span>
+                        </h3>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="input-group">
+                            <input type="number" class="form-control" placeholder="{{item.question.score}}" required ng-model="item.question.markScore">
+                            <span class="input-group-addon">分</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-answer">
+                    <label class="control-label">我的作答</label>
+                    <p ng-bind="item.answerQuestion.answer"></p>
+                    <label class="control-label" style="margin-top: 10px;">参考答案</label>
+                    <p ng-bind="item.question.answer"></p>
+                    <label class="control-label" style="margin-top: 10px;">答案解析</label>
+                    <p ng-bind="item.question.analysis"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="qj-empty" ng-show="results == null">
+            <i class="fa fa-smile-o"></i>恭喜你，本次练习没有错题
+        </div>
+    </div>
+</div>

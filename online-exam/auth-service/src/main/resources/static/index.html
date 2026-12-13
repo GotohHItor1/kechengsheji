@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>正在返回考试平台 · 青卷</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            margin: 0;
+            background: #F6F3EB;
+            color: #12213D;
+            font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        }
+        .box {
+            max-width: 540px;
+            margin: 18vh auto;
+            padding: 32px;
+            text-align: center;
+        }
+        h2 { margin: 0 0 12px; font-size: 20px; }
+        p { margin: 8px 0; font-size: 14px; line-height: 1.9; color: #4A5568; }
+        a { color: #17796B; font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>认证已完成</h2>
+    <p>正在返回考试平台…</p>
+    <p>
+        如果没有自动跳转，请手动进入
+        <a href="http://localhost:8765/">学生端</a> 或
+        <a href="http://localhost:8871/">管理端</a>。
+    </p>
+</div>
+<script>
+    /*
+     * 这里原本是 2017 年遗留的登录表单。
+     *
+     * 当登录成功、但会话里没有可恢复的原始请求时（例如 auth-service 重启后旧会话失效），
+     * Spring Security 会重定向到默认页 "/"，也就是本页。
+     * 若本页仍然是登录表单，用户就会以为"登录成功后又回到登录页"，从而反复登录。
+     *
+     * 因此本页不再保留任何表单，只负责把用户送回真正的应用入口。
+     */
+    setTimeout(function () {
+        window.location.replace('http://localhost:8765/');
+    }, 400);
+</script>
+</body>
+</html>

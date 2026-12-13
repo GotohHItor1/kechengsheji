@@ -1,0 +1,17 @@
+spring:
+  profiles:
+    active: development
+
+# 网关超时：Hystrix 默认 1 秒，后端首次建立数据库/缓存连接时容易被误判为超时，
+# 表现为 Whitelabel Error Page（status=500, message=TIMEOUT）。与 admin-service 保持一致。
+hystrix:
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 15000
+
+ribbon:
+  ConnectTimeout: 3000
+  ReadTimeout: 15000

@@ -1,0 +1,67 @@
+<div id="online-exam">
+    <div class="qj-wrap" style="max-width: 900px;">
+        <div class="qj-page-head">
+            <div>
+                <span class="qj-eyebrow"><i></i> 错题复盘</span>
+                <h1 class="page-title">错题详情</h1>
+                <p class="page-subtitle">对照正确答案与解析回顾题目，建议把相关知识点再复习一遍。</p>
+            </div>
+            <a class="qj-btn qj-btn-ghost btn-sm" href="javascript:history.back();"><i class="fa fa-arrow-left"></i> 返回</a>
+        </div>
+
+        <div class="qj-exam-main">
+            <div class="qj-question" ng-show="wrong.type == '选择题'">
+                <h3 class="qj-question-title">
+                    <span class="qj-q-index" ng-bind="wrong.number"></span><span ng-bind="wrong.title"></span>
+                </h3>
+                <div class="form-group">
+                    <label class="radio-inline" for="optionA{{wrong.number}}">
+                        <input type="radio" name="option{{wrong.number}}" id="optionA{{wrong.number}}" value="optionA" ng-model="wrong.answer" disabled>
+                        <strong>A</strong><span ng-bind="wrong.optionA"></span>
+                    </label>
+                    <label class="radio-inline" for="optionB{{wrong.number}}">
+                        <input type="radio" name="option{{wrong.number}}" id="optionB{{wrong.number}}" value="optionB" ng-model="wrong.answer" disabled>
+                        <strong>B</strong><span ng-bind="wrong.optionB"></span>
+                    </label>
+                    <label class="radio-inline" for="optionC{{wrong.number}}">
+                        <input type="radio" name="option{{wrong.number}}" id="optionC{{wrong.number}}" value="optionC" ng-model="wrong.answer" disabled>
+                        <strong>C</strong><span ng-bind="wrong.optionC"></span>
+                    </label>
+                    <label class="radio-inline" for="optionD{{wrong.number}}">
+                        <input type="radio" name="option{{wrong.number}}" id="optionD{{wrong.number}}" value="optionD" ng-model="wrong.answer" disabled>
+                        <strong>D</strong><span ng-bind="wrong.optionD"></span>
+                    </label>
+                </div>
+                <div class="right-answer">
+                    <label class="control-label">我的作答</label>
+                    <p ng-show="!wrong.answer">未作答</p>
+                    <p ng-show="wrong.answer == 'optionA'">选项 A</p>
+                    <p ng-show="wrong.answer == 'optionB'">选项 B</p>
+                    <p ng-show="wrong.answer == 'optionC'">选项 C</p>
+                    <p ng-show="wrong.answer == 'optionD'">选项 D</p>
+                    <label class="control-label">正确答案</label>
+                    <p ng-show="wrong.rightAnswer=='optionA'">选项 A</p>
+                    <p ng-show="wrong.rightAnswer=='optionB'">选项 B</p>
+                    <p ng-show="wrong.rightAnswer=='optionC'">选项 C</p>
+                    <p ng-show="wrong.rightAnswer=='optionD'">选项 D</p>
+                    <label class="control-label" style="margin-top: 10px;">答案解析</label>
+                    <p ng-bind="wrong.analysis"></p>
+                </div>
+            </div>
+
+            <div class="qj-question" ng-show="wrong.type == '简答题'">
+                <h3 class="qj-question-title">
+                    <span class="qj-q-index" ng-bind="wrong.number"></span>
+                    <span ng-bind="wrong.title"></span>
+                    <span class="qj-chip qj-chip-amber" style="margin-left: 8px; vertical-align: 2px;"><span ng-bind="wrong.score"></span> 分</span>
+                </h3>
+                <div class="right-answer">
+                    <label class="control-label">我的作答</label>
+                    <p ng-bind="wrong.answer"></p>
+                    <label class="control-label" style="margin-top: 10px;">参考答案</label>
+                    <p ng-bind="wrong.rightAnswer"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

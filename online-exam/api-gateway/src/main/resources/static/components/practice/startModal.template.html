@@ -1,0 +1,27 @@
+<div class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" ng-click="$hide()">&times;</button>
+                <h4 class="modal-title">练习须知</h4>
+            </div>
+            <div class="modal-body">
+                <div class="qj-modal-hero">
+                    <span class="qj-icon-tile is-amber"><i class="fa fa-pencil-square-o"></i></span>
+                    <div>
+                        <strong>开始本次练习</strong>
+                        <p>练习不限制时间，完成后自动判分。</p>
+                    </div>
+                </div>
+                <div class="qj-rules">
+                    <div class="qj-rule"><span>01</span><p>本次练习满分 <b ng-bind="totalScore"></b> 分，题目按顺序呈现。</p></div>
+                    <div class="qj-rule"><span>02</span><p>切换题目时当前作答会自动保存，可随时回来继续。</p></div>
+                    <div class="qj-rule"><span>03</span><p>提交后系统自动判分并统计正确率，答错的题目会进入错题本。</p></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="qj-btn qj-btn-jade" type="button" ng-click="$hide()">开始练习 <i class="fa fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+</div>

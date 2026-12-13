@@ -1,0 +1,90 @@
+<div id="online-exam">
+    <div class="qj-wrap qj-exam-layout">
+        <aside class="qj-exam-aside">
+            <div class="qj-timer-card">
+                <span class="qj-chip">
+                    <i class="fa fa-circle" style="font-size: 6px;"></i>
+                    <span ng-show="!timeUp">模拟考试进行中</span>
+                    <span ng-show="timeUp">模拟考试已结束</span>
+                </span>
+                <span class="qj-timer-icon"><i class="fa fa-clock-o"></i></span>
+                <div class="qj-timer-label">剩余时间</div>
+                <timer end-time="endTime" id="exam-clock" finish-callback="callbackTimer.finished()">
+                    <span ng-bind="hours"></span>:<span ng-bind="minutes"></span>:<span ng-bind="seconds"></span>
+                </timer>
+                <button class="qj-btn" type="button" ng-disabled="timeUp" ng-click="submit()">
+                    <i class="fa fa-check"></i> 提前交卷
+                </button>
+                <p class="qj-timer-hint">模拟考试用于熟悉流程，成绩仅用于自我检测。</p>
+            </div>
+
+            <div class="qj-exam-meta">
+                <div class="qj-meta-row"><span>题目总数</span><b ng-bind="count || '—'"></b></div>
+                <div class="qj-meta-row"><span>试卷总分</span><b ng-bind="totalScore"></b></div>
+                <div class="qj-meta-row"><span>考试时长</span><b><span ng-bind="totalTime"></span> 分钟</b></div>
+            </div>
+        </aside>
+
+        <section class="qj-exam-main">
+            <div class="qj-exam-head">
+                <div>
+                    <h2 ng-bind="paper.name"></h2>
+                    <p>模拟真实考试节奏，切换题目时当前答案会自动保存。</p>
+                </div>
+                <span class="qj-exam-badge">第 <b ng-bind="currentQuestion.number"></b> 题 / 共 <b ng-bind="count"></b> 题</span>
+            </div>
+
+            <div class="qj-question" ng-show="currentQuestion.type == '选择题'">
+                <h3 class="qj-question-title">
+                    <span class="qj-q-index" ng-bind="currentQuestion.number"></span><span ng-bind="currentQuestion.title"></span>
+                </h3>
+                <div class="form-group">
+                    <label class="radio-inline" for="optionA{{currentQuestion.number}}">
+                        <input type="radio" name="option{{currentQuestion.number}}" id="optionA{{currentQuestion.number}}" value="optionA" ng-model="currentQuestion.answer">
+                        <strong>A</strong>
+                        <span ng-bind="currentQuestion.optionA"></span>
+                    </label>
+                    <label class="radio-inline" for="optionB{{currentQuestion.number}}">
+                        <input type="radio" name="option{{currentQuestion.number}}" id="optionB{{currentQuestion.number}}" value="optionB" ng-model="currentQuestion.answer">
+                        <strong>B</strong>
+                        <span ng-bind="currentQuestion.optionB"></span>
+                    </label>
+                    <label class="radio-inline" for="optionC{{currentQuestion.number}}">
+                        <input type="radio" name="option{{currentQuestion.number}}" id="optionC{{currentQuestion.number}}" value="optionC" ng-model="currentQuestion.answer">
+                        <strong>C</strong>
+                        <span ng-bind="currentQuestion.optionC"></span>
+                    </label>
+                    <label class="radio-inline" for="optionD{{currentQuestion.number}}">
+                        <input type="radio" name="option{{currentQuestion.number}}" id="optionD{{currentQuestion.number}}" value="optionD" ng-model="currentQuestion.answer">
+                        <strong>D</strong>
+                        <span ng-bind="currentQuestion.optionD"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="qj-question" ng-show="currentQuestion.type == '简答题'">
+                <h3 class="qj-question-title">
+                    <span class="qj-q-index" ng-bind="currentQuestion.number"></span>
+                    <span ng-bind="currentQuestion.title"></span>
+                    <span class="qj-chip qj-chip-amber" style="margin-left: 8px; vertical-align: 2px;"><span ng-bind="currentQuestion.score"></span> 分</span>
+                </h3>
+                <div class="form-group">
+                    <label for="answer">你的作答</label>
+                    <textarea class="form-control" rows="8" id="answer" ng-model="currentQuestion.answer" placeholder="请在这里输入你的答案……"></textarea>
+                </div>
+            </div>
+
+            <div class="qj-question-actions">
+                <button class="qj-btn qj-btn-ghost" type="button" ng-click="before()">
+                    <i class="fa fa-arrow-left"></i> 上一题
+                </button>
+                <button class="qj-btn qj-btn-primary" type="button" ng-click="next()" ng-show="!end">
+                    下一题 <i class="fa fa-arrow-right"></i>
+                </button>
+                <button class="qj-btn qj-btn-jade" type="button" ng-click="submit()" ng-show="end">
+                    提交试卷 <i class="fa fa-check"></i>
+                </button>
+            </div>
+        </section>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" ng-click="$hide()">&times;</button>
+                <h4 class="modal-title">模拟考试须知</h4>
+            </div>
+            <div class="modal-body">
+                <div class="qj-modal-hero">
+                    <span class="qj-icon-tile is-ink"><i class="fa fa-flag-o"></i></span>
+                    <div>
+                        <strong>即将开始模拟考试</strong>
+                        <p>模拟考试用于熟悉流程与节奏。</p>
+                    </div>
+                </div>
+                <div class="qj-rules">
+                    <div class="qj-rule"><span>01</span><p>考试时长 <b ng-bind="totalTime"></b> 分钟，试卷满分 <b ng-bind="totalScore"></b> 分。</p></div>
+                    <div class="qj-rule"><span>02</span><p>切换题目时当前作答会自动保存，刷新页面不会丢失进度。</p></div>
+                    <div class="qj-rule"><span>03</span><p>时间结束后系统会自动交卷，模拟成绩仅用于自我检测。</p></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="qj-btn qj-btn-primary" type="button" ng-click="$hide()">开始模拟 <i class="fa fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+</div>

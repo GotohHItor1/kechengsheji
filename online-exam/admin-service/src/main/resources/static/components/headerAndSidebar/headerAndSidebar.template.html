@@ -1,0 +1,171 @@
+<!-- ========================== 顶栏 ========================== -->
+<header class="qj-topbar">
+    <button class="qj-sidebar-toggle" id="qjSidebarToggle" type="button" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <a class="qj-admin-brand" href="#!/students">
+        <img class="qj-admin-brand-mark" src="img/logo-qingjuan.svg" alt="青卷">
+        <span class="qj-admin-brand-text">
+            <strong>青卷</strong>
+            <small>考试管理端</small>
+        </span>
+    </a>
+
+    <div class="qj-topbar-search">
+        <i class="fa fa-search"></i>
+        <input type="text" id="header-search-field" placeholder="搜索考生、考试或题目…" autocomplete="off">
+    </div>
+
+    <div class="qj-topbar-actions">
+        <div class="dropdown">
+            <a href="javascript:void(0);" class="qj-topbar-icon dropdown-toggle" data-toggle="dropdown" title="消息">
+                <i class="fa fa-envelope-o"></i>
+                <span class="qj-topbar-badge" ng-bind="messages"></span>
+            </a>
+            <div class="dropdown-menu qj-topmenu">
+                <div class="qj-topmenu-head">
+                    <strong>消息中心</strong>
+                    <span>你有 <b ng-bind="messages"></b> 条未读消息</span>
+                </div>
+                <div class="qj-topmenu-body">
+                    <p class="qj-topmenu-empty">学生提交的留言与反馈会出现在这里。</p>
+                </div>
+                <a class="qj-topmenu-foot" href="#!/messages">查看全部消息 <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <a href="javascript:void(0);" class="qj-topbar-icon dropdown-toggle" data-toggle="dropdown" title="待批改">
+                <i class="fa fa-flag-o"></i>
+                <span class="qj-topbar-badge qj-badge-amber" ng-bind="unChecked">9</span>
+            </a>
+            <div class="dropdown-menu qj-topmenu">
+                <div class="qj-topmenu-head">
+                    <strong>答卷批改</strong>
+                    <span>还有 <b ng-bind="unChecked"></b> 份试卷待批改</span>
+                </div>
+                <div class="qj-topmenu-body">
+                    <div class="qj-topmenu-progress">
+                        <span>批改进度</span>
+                        <b ng-bind="progress.width"></b>
+                    </div>
+                    <div class="qj-progress"><div class="qj-progress-bar" ng-style="progress"></div></div>
+                </div>
+                <a class="qj-topmenu-foot" href="javascript:void(0);" ng-click="allAnswerPaper()">查看全部答卷 <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="dropdown qj-admin-user">
+            <a href="javascript:void(0);" class="qj-admin-user-btn dropdown-toggle" data-toggle="dropdown">
+                <img ng-src="{{user.avatar}}" class="qj-admin-avatar" alt="用户头像">
+                <span class="qj-admin-username" ng-bind="user.username"></span>
+                <i class="fa fa-angle-down"></i>
+            </a>
+            <div class="dropdown-menu qj-usermenu">
+                <div class="qj-usermenu-head">
+                    <img ng-src="{{user.avatar}}" class="qj-admin-avatar qj-admin-avatar-lg" alt="用户头像">
+                    <div>
+                        <strong ng-bind="user.username"></strong>
+                        <span ng-bind="date"></span>
+                    </div>
+                </div>
+                <div class="qj-usermenu-body">
+                    <a href="#!/profile"><i class="fa fa-user-o"></i> 个人资料</a>
+                    <a href="#!/change-password"><i class="fa fa-lock"></i> 修改密码</a>
+                    <a href="javascript:void(0);" ng-click="cleanCache()" ng-show="isAdmin"><i class="fa fa-refresh"></i> 清理缓存</a>
+                </div>
+                <form class="qj-usermenu-foot" action="/logout" method="post">
+                    <button class="qj-usermenu-logout" type="submit" ng-click="logout()">
+                        <i class="fa fa-sign-out"></i> 退出登录
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ========================== 侧边栏 ========================== -->
+<aside class="qj-sidebar" id="qjSidebar">
+    <div class="qj-sidebar-user">
+        <img ng-src="{{user.avatar}}" class="qj-sidebar-avatar" alt="用户头像">
+        <div class="qj-sidebar-userinfo">
+            <strong ng-bind="user.username"></strong>
+            <span><i class="fa fa-circle"></i> 在线</span>
+        </div>
+    </div>
+
+    <nav class="qj-sidebar-nav">
+        <div class="qj-sidebar-section">工作台</div>
+        <a class="qj-nav-link" href="#!/students" ng-class="{ 'is-active': currentState == 'students' || currentState == '/' }">
+            <i class="fa fa-th-large"></i> 考生总览
+        </a>
+
+        <div class="qj-sidebar-section">教学管理</div>
+
+        <div class="qj-nav-group is-open" ng-show="isAdmin || isTeacher">
+            <button type="button" class="qj-nav-toggle-btn">
+                <span class="qj-nav-label"><i class="fa fa-users"></i> 考生与班级</span>
+                <i class="fa fa-angle-down qj-nav-caret"></i>
+            </button>
+            <div class="qj-subnav">
+                <a href="#!/students" ng-class="{ 'is-active': currentState == 'students' }">考生管理</a>
+                <a href="#!/add-student">添加考生</a>
+                <a href="#!/grades">班级管理</a>
+                <a href="#!/teachers" ng-show="isAdmin">教师管理</a>
+            </div>
+        </div>
+
+        <div class="qj-nav-group" ng-show="isAdmin || isTeacher">
+            <button type="button" class="qj-nav-toggle-btn">
+                <span class="qj-nav-label"><i class="fa fa-file-text-o"></i> 考试与试卷</span>
+                <i class="fa fa-angle-down qj-nav-caret"></i>
+            </button>
+            <div class="qj-subnav">
+                <a href="#!/add-subject">课程管理</a>
+                <a href="#!/add-paper">创建考试</a>
+                <a href="#!/papers">考试管理</a>
+                <a href="#!/question-list">题目管理</a>
+                <a href="#!/answer-papers">成绩批改</a>
+            </div>
+        </div>
+
+        <div class="qj-nav-group" ng-show="isAdmin || isTeacher">
+            <button type="button" class="qj-nav-toggle-btn">
+                <span class="qj-nav-label"><i class="fa fa-bar-chart"></i> 成绩与分析</span>
+                <i class="fa fa-angle-down qj-nav-caret"></i>
+            </button>
+            <div class="qj-subnav">
+                <a href="#!/results">考试成绩</a>
+            </div>
+        </div>
+
+        <div class="qj-sidebar-section">系统</div>
+
+        <div class="qj-nav-group" ng-show="isAdmin || isTeacher">
+            <button type="button" class="qj-nav-toggle-btn">
+                <span class="qj-nav-label"><i class="fa fa-sliders"></i> 系统设置</span>
+                <i class="fa fa-angle-down qj-nav-caret"></i>
+            </button>
+            <div class="qj-subnav">
+                <a href="#!/authority" ng-show="isAdmin">权限管理</a>
+                <a href="#!/messages" ng-show="isAdmin || isTeacher">消息管理</a>
+                <a href="#!/change-password">修改密码</a>
+            </div>
+        </div>
+
+        <a class="qj-nav-link" href="#!/profile" ng-class="{ 'is-active': currentState == 'profile' }">
+            <i class="fa fa-user-o"></i> 个人中心
+        </a>
+    </nav>
+
+    <div class="qj-sidebar-foot">
+        <div class="qj-sidebar-tip">
+            <i class="fa fa-lightbulb-o"></i>
+            <p>点击左侧分组可展开下级菜单。</p>
+        </div>
+        <p class="qj-sidebar-version">青卷 · 考试管理端 v2.0</p>
+    </div>
+</aside>
+
+<div class="qj-sidebar-mask" id="qjSidebarMask"></div>

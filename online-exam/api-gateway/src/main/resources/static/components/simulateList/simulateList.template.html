@@ -1,0 +1,54 @@
+<div id="papers">
+    <div class="qj-wrap">
+        <div class="qj-page-head">
+            <div>
+                <span class="qj-eyebrow"><i></i> 模拟考试</span>
+                <h1 class="page-title">模拟考试</h1>
+                <p class="page-subtitle">在正式考试前熟悉题型与节奏，模拟成绩仅用于自我检测。</p>
+            </div>
+            <span class="qj-chip qj-chip-amber"><i class="fa fa-flag-o"></i> 自我检测</span>
+        </div>
+
+        <div class="dataTables_wrapper form-inline dt-bootstrap" st-table="simulatePapers" st-pipe="callServerSimulate">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-hover dataTable" role="grid">
+                        <thead>
+                        <tr role="row">
+                            <th>考试名称</th>
+                            <th>开始时间</th>
+                            <th>结束时间</th>
+                            <th style="width: 120px;"></th>
+                        </tr>
+                        </thead>
+                        <tbody ng-show="!isSimulateLoading">
+                        <tr st-select-row="row" st-select-mode="multiple" ng-repeat="row in simulatePapers" role="row">
+                            <td><strong ng-bind="row.name"></strong></td>
+                            <td ng-bind="row.startTime"></td>
+                            <td ng-bind="row.endTime"></td>
+                            <td>
+                                <a class="btn btn-warning btn-sm" href="javascript:void(0);" ng-click="joinSimulate(row)">参加</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                        <tbody ng-show="isSimulateLoading">
+                        <tr role="row">
+                            <td class="text-center" colspan="12"><h4>加载中 …</h4></td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="12" class="text-center">
+                                <div st-pagination="" st-items-by-page="10" st-template="components/simulateList/simulateList.pagination.html"></div>
+                            </td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                    <div class="qj-empty" ng-show="simulatePapers==null && !isSimulateLoading">
+                        <i class="fa fa-inbox"></i>暂时没有可参加的模拟考试
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

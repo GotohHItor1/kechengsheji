@@ -1,0 +1,379 @@
+<div class="qj-page-head">
+    <div>
+        <span class="qj-eyebrow"><i></i> 题库管理</span>
+        <h1 class="page-title">添加试题</h1>
+        <p class="page-subtitle">可以单题录入，也可以把整张试卷的题目一次性粘贴导入，或从已有题库勾选复制。</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="box">
+            <div class="box-header with-border">
+                <h3 class="box-title">
+                    添加试题
+                    <small ng-if="paper">— {{paper.name}}</small>
+                </h3>
+            </div>
+            <div class="box-body">
+
+                <!-- 页签 -->
+                <ul class="nav nav-pills" style="margin-bottom: 18px;">
+                    <li ng-class="{active: tab == 'single'}">
+                        <a href="javascript:void(0);" ng-click="tab = 'single'"><i class="fa fa-pencil"></i> 单题录入</a>
+                    </li>
+                    <li ng-class="{active: tab == 'batch'}">
+                        <a href="javascript:void(0);" ng-click="tab = 'batch'"><i class="fa fa-th-list"></i> 批量导入</a>
+                    </li>
+                    <li ng-class="{active: tab == 'library'}">
+                        <a href="javascript:void(0);" ng-click="tab = 'library'; loadLibrary()"><i class="fa fa-copy"></i> 从题库复制</a>
+                    </li>
+                </ul>
+
+                <!-- ======================= 单题录入 ======================= -->
+                <div ng-show="tab == 'single'">
+                    <form class="form-horizontal">
+                        <div class="col-md-10">
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">试题类型：</label>
+                                <div class="col-md-10">
+                                    <label class="radio-inline" for="type-men">
+                                        <input type="radio" name="type" id="type-men" value="选择题" checked="checked" ng-model="type"> 选择题
+                                    </label>
+                                    <label class="radio-inline" for="type-women" ng-show="paper.type != 'simulate' && paper.type != 'practice'">
+                                        <input type="radio" name="type" id="type-women" value="简答题" ng-model="type"> 简答题
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <br>
+                        <!-- 选择题 -->
+                        <div class="select" ng-show="type == '选择题'">
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label" for="select-title">题干内容：</label>
+                                    <div class="col-md-10">
+                                        <input id="select-title" name="select-title" type="text" placeholder="题干内容" class="form-control input-md" ng-model="question.select.title">
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <br>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label" >选项内容：</label>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label for="optionA" class="col-md-2 control-label">
+                                        A )
+                                    </label>
+                                    <div class="col-md-10">
+                                        <input id="optionA" name="optionA" type="text" placeholder="" class="form-control input-md" ng-model="question.select.optionA" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label for="optionB" class="col-md-2 control-label">
+                                        B )
+                                    </label>
+                                    <div class="col-md-10">
+                                        <input id="optionB" name="optionB" type="text" placeholder="" class="form-control input-md" ng-model="question.select.optionB" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label for="optionC" class="col-md-2 control-label">
+                                        C )
+                                    </label>
+                                    <div class="col-md-10">
+                                        <input id="optionC" name="optionC" type="text" placeholder="" class="form-control input-md" ng-model="question.select.optionC" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label for="optionD" class="col-md-2 control-label">
+                                        D )
+                                    </label>
+                                    <div class="col-md-10">
+                                        <input id="optionD" name="optionD" type="text" placeholder="" class="form-control input-md" ng-model="question.select.optionD" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">答案：</label>
+                                    <div class="col-md-4">
+                                        <label class="radio-inline" for="select-answer-a">
+                                            <input type="radio" name="select-answer-a" id="select-answer-a" value="optionA" checked="checked" ng-model="question.select.answer"> A
+                                        </label>
+                                        <label class="radio-inline" for="select-answer-b">
+                                            <input type="radio" name="select-answer-b" id="select-answer-b" value="optionB" checked="checked" ng-model="question.select.answer"> B
+                                        </label>
+                                        <label class="radio-inline" for="select-answer-c">
+                                            <input type="radio" name="select-answer-c" id="select-answer-c" value="optionC" checked="checked" ng-model="question.select.answer"> C
+                                        </label>
+                                        <label class="radio-inline" for="select-answer-d">
+                                            <input type="radio" name="select-answer-d" id="select-answer-d" value="optionD" checked="checked" ng-model="question.select.answer"> D
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label" for="question-select-analysis">解析：</label>
+                                    <div class="col-md-10">
+                                        <textarea class="form-control" rows="7"  id="question-select-analysis" name="question-select-analysis" placeholder="200字以内" ng-model="question.select.analysis"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">分值：</label>
+                                    <div class="col-md-4">
+                                        <input type="number" ng-model="question.select.score" placeholder="分值" class="form-control" required>
+                                    </div>
+                                    <span class="help-button hidden-xs" uib-tooltip="输入这个题目的分值" tooltip-placement="left">?</span>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">序号：</label>
+                                    <div class="col-md-4">
+                                        <input type="number" ng-model="question.select.number" placeholder="留空则自动排到本卷最后" class="form-control">
+                                    </div>
+                                    <span class="help-button hidden-xs" uib-tooltip="不填会自动排号；填了不能和本卷已有题号重复" tooltip-placement="left">?</span>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <br>
+                        <!-- 简答题 -->
+                        <div class="simple" ng-show="type == '简答题'">
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label" for="question-simple-title">题干内容：</label>
+                                    <div class="col-md-10">
+                                        <textarea class="form-control" rows="6"  id="question-simple-title" name="question-simple-title" placeholder="200字以内" ng-model="question.simple.title"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label" for="question-simple-answer">答案：</label>
+                                    <div class="col-md-10">
+                                        <textarea class="form-control" rows="6"  id="question-simple-answer" name="question-simple-answer" placeholder="200字以内" ng-model="question.simple.answer"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="col-md-10">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label" for="question-simple-analysis">解析：</label>
+                                    <div class="col-md-10">
+                                        <textarea class="form-control" rows="7"  id="question-simple-analysis" name="question-simple-analysis" placeholder="200字以内" ng-model="question.simple.analysis"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">分值：</label>
+                                    <div class="col-md-4">
+                                        <input type="number" ng-model="question.simple.score" placeholder="分值" class="form-control" required>
+                                    </div>
+                                    <span class="help-button hidden-xs" uib-tooltip="输入这个题目的分值" tooltip-placement="left">?</span>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">序号：</label>
+                                    <div class="col-md-4">
+                                        <input type="number" ng-model="question.simple.number" placeholder="留空则自动排到本卷最后" class="form-control">
+                                    </div>
+                                    <span class="help-button hidden-xs" uib-tooltip="不填会自动排号；填了不能和本卷已有题号重复" tooltip-placement="left">?</span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="alert alert-success fade save-success" style="display: none;">
+                        <button type="button" class="close" data-dismiss="alert">×</button>
+                        <strong style="color: #ffffff;"> 保存成功！</strong>
+                    </div>
+                    <div class="alert alert-warning fade save-fail" style="display: none;">
+                        <button type="button" class="close" data-dismiss="alert">×</button>
+                        <strong style="color: #ffffff;"> 保存失败！</strong>
+                    </div>
+
+                    <div class="clearfix">
+                        <a class="btn btn-info pull-right" type="button" ng-click="submit();"><i class="glyphicon glyphicon-floppy-save"></i> 保存</a>
+                    </div>
+                </div>
+
+                <!-- ======================= 批量导入 ======================= -->
+                <div ng-show="tab == 'batch'">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label">导入题型：</label>
+                                <label class="radio-inline" for="batch-type-select">
+                                    <input type="radio" id="batch-type-select" name="batchType" value="选择题" ng-model="batchType"> 选择题
+                                </label>
+                                <label class="radio-inline" for="batch-type-simple"
+                                       ng-show="paper.type != 'simulate' && paper.type != 'practice'">
+                                    <input type="radio" id="batch-type-simple" name="batchType" value="简答题" ng-model="batchType"> 简答题
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="callout callout-info" style="margin-bottom: 12px;">
+                        <h4 style="margin-top: 0;"><i class="fa fa-info-circle"></i> 粘贴格式</h4>
+                        <p style="margin-bottom: 6px;">
+                            每行一道题，列之间用 <b>Tab</b>（从 Excel 直接复制整块就行）或 <b>|</b> 分隔；
+                            以 <code>#</code> 开头的行会被当作说明跳过。
+                        </p>
+                        <ul style="margin-bottom: 4px; padding-left: 18px;">
+                            <li><b>选择题</b>：<code>题干 | A | B | C | D | 答案 | 分值 | 解析（可空）</code>，答案填 A/B/C/D。</li>
+                            <li><b>简答题</b>：<code>题干 | 参考答案 | 分值 | 解析（可空）</code>。</li>
+                        </ul>
+                        <p style="margin-bottom: 0;">题号不用填，导入时会自动排到本试卷最后。</p>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea class="form-control" rows="10" ng-model="batchText"
+                                  placeholder="在此粘贴题目，例如：&#10;秦朝负责监察百官的中央官职是（ ）| 丞相 | 太尉 | 御史大夫 | 郡守 | C | 2&#10;下列事件按时间先后排列正确的是（ ）| 商鞅变法→秦统一 | 秦统一→商鞅变法 | 焚书坑儒→秦统一 | 商鞅变法→焚书坑儒 | A | 2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="button" class="btn btn-default" ng-click="fillSample()"><i class="fa fa-magic"></i> 填入示例</button>
+                        <button type="button" class="btn btn-info" ng-click="parseBatch()"><i class="fa fa-eye"></i> 解析预览</button>
+                        <button type="button" class="btn btn-success" ng-click="importBatch()" ng-disabled="importing">
+                            <i class="fa fa-cloud-upload"></i> {{importing ? '导入中…' : '一键导入'}}
+                        </button>
+                    </div>
+
+                    <div class="alert alert-info" ng-if="batchResult">
+                        <strong>导入完成：</strong>成功 {{batchResult.saved}} 条
+                        <span ng-if="batchResult.failed.length">，失败 {{batchResult.failed.length}} 条</span>
+                        <ul ng-if="batchResult.failed.length" style="margin: 8px 0 6px 0; padding-left: 18px;">
+                            <li ng-repeat="f in batchResult.failed">第 {{f.index}} 条（{{f.title}}）：{{f.reason}}</li>
+                        </ul>
+                        <a class="btn btn-xs btn-primary" href="javascript:void(0);" ng-click="goPaperQuestions()">查看本卷题目</a>
+                    </div>
+
+                    <div ng-if="batchRows.length">
+                        <h4>
+                            解析结果：共 {{batchRows.length}} 行，
+                            <span style="color: #3c8dbc;">可导入 {{(batchRows | filter:{ok:true}).length}}</span> 行
+                            <span ng-if="(batchRows | filter:{ok:false}).length" style="color: #dd4b39;">
+                                、有误 {{(batchRows | filter:{ok:false}).length}} 行
+                            </span>
+                        </h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-condensed">
+                                <thead>
+                                <tr>
+                                    <th style="width: 60px;">行号</th>
+                                    <th style="width: 80px;">答案</th>
+                                    <th style="width: 60px;">分值</th>
+                                    <th>题干</th>
+                                    <th style="width: 260px;">状态</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="row in batchRows" ng-class="{'danger': !row.ok, 'success': row.ok}">
+                                    <td>{{row.lineNo}}</td>
+                                    <td>{{row.ok ? row.answerText : '-'}}</td>
+                                    <td>{{row.ok ? row.question.score : '-'}}</td>
+                                    <td>{{row.titleText}}</td>
+                                    <td>
+                                        <span ng-if="row.ok" class="label label-success">可导入</span>
+                                        <span ng-if="!row.ok" class="label label-danger">有误：{{row.reason}}</span>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================= 从题库复制 ======================= -->
+                <div ng-show="tab == 'library'">
+                    <div class="callout callout-info" style="margin-bottom: 12px;">
+                        <p style="margin: 0;">
+                            下面列出题库中已有的题目。勾选后点「复制到本卷」，会复制成新的题目（重新排题号），
+                            <b>不会影响原试卷</b>。
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-group" style="max-width: 420px;">
+                            <input type="text" class="form-control" placeholder="在已加载的题库里过滤关键词…" ng-model="libraryFilter">
+                            <span class="input-group-btn">
+                                <button class="btn btn-default" type="button" ng-click="loadLibrary()"><i class="fa fa-refresh"></i> 刷新</button>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-condensed table-hover">
+                            <thead>
+                            <tr>
+                                <th style="width: 40px;">
+                                    <input type="checkbox" ng-model="allSelected" ng-change="toggleAll(allSelected)">
+                                </th>
+                                <th style="width: 60px;">序号</th>
+                                <th>题干</th>
+                                <th style="width: 80px;">类型</th>
+                                <th style="width: 60px;">分值</th>
+                                <th style="width: 220px;">所属试卷</th>
+                            </tr>
+                            </thead>
+                            <tbody ng-show="!libraryLoading && library.length">
+                            <tr ng-repeat="item in library | filter:libraryFilter">
+                                <td><input type="checkbox" ng-model="selectedIds[item.id]"></td>
+                                <td>{{item.number}}</td>
+                                <td>{{item.simpleTitle}}</td>
+                                <td>{{item.type}}</td>
+                                <td>{{item.score}}</td>
+                                <td>{{item.paperName}}</td>
+                            </tr>
+                            </tbody>
+                            <tbody ng-show="libraryLoading">
+                            <tr>
+                                <td colspan="6" class="text-center"><h4>加载中 ... </h4></td>
+                            </tr>
+                            </tbody>
+                            <tbody ng-show="!libraryLoading && !library.length">
+                            <tr>
+                                <td colspan="6" class="text-center">题库暂时是空的</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="button" class="btn btn-success" ng-click="copySelected()" ng-disabled="copying">
+                            <i class="fa fa-copy"></i> {{copying ? '复制中…' : '复制勾选的题目到本卷（已选 ' + selectedCount() + ' 道）'}}
+                        </button>
+                    </div>
+
+                    <div class="alert alert-info" ng-if="libraryResult">
+                        <strong>复制完成：</strong>成功 {{libraryResult.saved}} 条
+                        <span ng-if="libraryResult.failed.length">，失败 {{libraryResult.failed.length}} 条</span>
+                        <ul ng-if="libraryResult.failed.length" style="margin: 8px 0 6px 0; padding-left: 18px;">
+                            <li ng-repeat="f in libraryResult.failed">第 {{f.index}} 条：{{f.reason}}</li>
+                        </ul>
+                        <a class="btn btn-xs btn-primary" href="javascript:void(0);" ng-click="goPaperQuestions()">查看本卷题目</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

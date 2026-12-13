@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" ng-app="contentApp">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="description" content="青卷 · 在线考试与练习平台：在线出题、考试、模拟练习、自动判分、错题归集与成绩分析。">
+    <meta name="theme-color" content="#F6F3EB">
+    <title>青卷 · 在线考试与练习平台</title>
+    <!-- 统一主机名：OAuth2 会话是按主机名（cookie 域）建立的，
+         混用 127.0.0.1 和 localhost 会导致会话对不上，表现为登录后又被弹回登录页 -->
+    <script>
+        (function () {
+            var host = location.hostname;
+            if (host === '127.0.0.1' || host === '::1' || host === '[::1]') {
+                var port = location.port ? ':' + location.port : '';
+                location.replace('http://localhost' + port + location.pathname + location.search + location.hash);
+            }
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="img/logo-qingjuan.svg">
+    <!-- Bootstrap 3.3.6 -->
+    <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="bower_components/font-awesome/css/font-awesome.min.css">
+    <!-- 青卷 design system -->
+    <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+    <header></header>
+    <main class="qj-main">
+        <div ui-view></div>
+    </main>
+
+    <!-- ========================js============================= -->
+    <!-- jquery -->
+    <script src="bower_components/jquery/dist/jquery.min.js"></script>
+    <script src="bower_components/jquery-validation/jquery.validate.min.js"></script>
+    <script src="lib/jquery.serializejson.min.js"></script>
+    <!-- bootstrap -->
+    <script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+    <!-- angular -->
+    <script src="bower_components/angular/angular.js"></script>
+    <script src="bower_components/angular-animate/angular-animate.min.js"></script>
+    <script src="bower_components/angular-ui-router/release/angular-ui-router.min.js"></script>
+    <script src="bower_components/angular-sanitize/angular-sanitize.js"></script>
+    <script src="bower_components/angular-local-storage/dist/angular-local-storage.min.js"></script>
+    <script src="bower_components/moment/min/moment.min.js"></script>
+    <script src="bower_components/moment/min/locales.min.js"></script>
+    <script src="bower_components/humanize-duration/humanize-duration.js"></script>
+    <script src="bower_components/angular-timer/angular-timer.min.js"></script>
+    <!-- angular-strap -->
+    <script src="bower_components/angular-strap/dist/angular-strap.js"></script>
+    <script src="bower_components/angular-strap/dist/angular-strap.tpl.js"></script>
+    <!-- angular-smart-table -->
+    <script src="bower_components/angular-smart-table/dist/smart-table.min.js"></script>
+    <!-- angular-tek-progress-bar -->
+    <script src="bower_components/angular-tek-progress-bar/dist/tek.progress-bar.min.js"></script>
+    <!-- ============================components========================= -->
+    <!-- app -->
+    <script src="app.js"></script>
+    <script src="app.module.js"></script>
+    <script src="app.config.js"></script>
+    <!-- header -->
+    <script src="components/header/header.module.js"></script>
+    <script src="components/header/header.component.js"></script>
+    <!-- home -->
+    <script src="components/home/home.module.js"></script>
+    <script src="components/home/home.component.js"></script>
+    <!-- features -->
+    <script src="components/features/features.module.js"></script>
+    <script src="components/features/features.component.js"></script>
+    <!-- recently -->
+    <script src="components/recently/recently.module.js"></script>
+    <script src="components/recently/recently.component.js"></script>
+    <!-- simulateList -->
+    <script src="components/simulateList/simulateList.module.js"></script>
+    <script src="components/simulateList/simulateList.component.js"></script>
+    <!-- recordList -->
+    <script src="components/recordList/recordList.module.js"></script>
+    <script src="components/recordList/recordList.component.js"></script>
+    <!-- exam -->
+    <script src="components/exam/exam.module.js"></script>
+    <script src="components/exam/exam.component.js"></script>
+    <!-- results -->
+    <script src="components/results/results.module.js"></script>
+    <script src="components/results/results.component.js"></script>
+    <!-- simulate -->
+    <script src="components/simulate/simulate.module.js"></script>
+    <script src="components/simulate/simulate.component.js"></script>
+    <!-- practiceList -->
+    <script src="components/practiceList/practiceList.module.js"></script>
+    <script src="components/practiceList/practiceList.component.js"></script>
+    <!-- practice -->
+    <script src="components/practice/practice.module.js"></script>
+    <script src="components/practice/practice.component.js"></script>
+    <!-- wrong -->
+    <script src="components/wrong/wrong.module.js"></script>
+    <script src="components/wrong/wrong.component.js"></script>
+    <!-- wrongs -->
+    <script src="components/wrongs/wrongs.module.js"></script>
+    <script src="components/wrongs/wrongs.component.js"></script>
+    <!-- wrongInfo -->
+    <script src="components/wrongInfo/wrongInfo.module.js"></script>
+    <script src="components/wrongInfo/wrongInfo.component.js"></script>
+</body>
+
+</html>

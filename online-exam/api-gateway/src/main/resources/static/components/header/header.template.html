@@ -1,0 +1,71 @@
+<div class="qj-header" role="banner">
+    <div class="qj-header-inner">
+        <a class="qj-brand" href="#!/home">
+            <img class="qj-brand-mark" src="img/logo-qingjuan.svg" alt="青卷">
+            <span class="qj-brand-text">
+                <strong>青卷</strong>
+                <small>Qingjuan Exam</small>
+            </span>
+        </a>
+
+        <nav class="qj-nav">
+            <a href="#!/home">首页</a>
+            <a href="#!/recently">考试中心</a>
+            <a href="#!/practice-list">练习中心</a>
+            <a href="#!/wrongs">错题本</a>
+            <a href="#!/record-list">我的记录</a>
+        </nav>
+
+        <div class="qj-header-actions">
+            <div class="dropdown qj-account" ng-show="authenticated" ng-cloak>
+                <button class="qj-user-btn dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <span class="qj-avatar"><i class="fa fa-user"></i></span>
+                    <span class="qj-username" ng-bind="user.username"></span>
+                    <i class="fa fa-angle-down"></i>
+                </button>
+                <div class="dropdown-menu qj-user-dropdown">
+                    <form id="changePwdForm" autocomplete="off">
+                        <div class="qj-dropdown-head">
+                            <span class="qj-avatar"><i class="fa fa-user"></i></span>
+                            <div>
+                                <strong ng-bind="user.username"></strong>
+                                <span>已登录 · 在线考试平台</span>
+                            </div>
+                        </div>
+                        <label>修改密码</label>
+                        <div class="form-group">
+                            <input type="password" class="form-control" id="oldPwd" name="oldPwd" placeholder="旧密码" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" class="form-control" id="newPwd" name="newPwd" placeholder="新密码（至少 5 位）" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" class="form-control" id="newPwdTwice" name="newPwdTwice" placeholder="再次输入新密码" required>
+                        </div>
+                        <button type="submit" class="qj-btn qj-btn-primary qj-btn-block">保存新密码</button>
+                        <div class="alert alert-success fade save-success" style="display: none;">密码修改成功！</div>
+                        <div class="alert alert-danger fade save-fail" style="display: none;">修改失败，请检查旧密码。</div>
+                        <a class="qj-logout" href="javascript:void(0);" ng-click="logout()">
+                            <i class="fa fa-sign-out"></i> 退出登录
+                        </a>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 管理员/教师才显示：跳转到独立的管理端（8871，SSO 会自动带上登录状态） -->
+            <a class="qj-link-btn" ng-show="authenticated && canManage" ng-cloak
+               href="http://localhost:8871/" title="打开考试管理端">
+                <i class="fa fa-cog"></i> <span class="qj-link-label">管理端</span>
+            </a>
+
+            <a class="qj-link-btn" href="/login" ng-show="!authenticated" ng-cloak>
+                <i class="fa fa-user-o"></i> <span class="qj-link-label">登录</span>
+            </a>
+            <a class="qj-solid-btn" href="/auth/register" ng-show="!authenticated" ng-cloak>免费注册</a>
+
+            <button class="qj-nav-toggle" type="button" id="qjNavToggle" aria-label="打开导航菜单">
+                <span></span>
+            </button>
+        </div>
+    </div>
+</div>

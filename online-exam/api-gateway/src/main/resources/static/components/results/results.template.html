@@ -1,0 +1,53 @@
+<div id="results">
+    <div class="qj-wrap" style="max-width: 860px;">
+        <div class="qj-page-head">
+            <div>
+                <span class="qj-eyebrow"><i></i> 练习结果</span>
+                <h1 class="page-title">本次练习成绩</h1>
+                <p class="page-subtitle">客观题已自动判分，可通过错题本回看答错的题目与解析。</p>
+            </div>
+        </div>
+
+        <div class="qj-result-card" ng-show="result != null">
+            <span class="qj-chip qj-chip-ink"><i class="fa fa-check-circle-o"></i> 已完成</span>
+            <div class="qj-result-score">
+                <span ng-bind="result.score"></span><span>分</span>
+            </div>
+            <div class="qj-result-grid">
+                <div class="qj-result-item">
+                    <small>正确题数</small>
+                    <strong class="text-success" ng-bind="result.right"></strong>
+                </div>
+                <div class="qj-result-item">
+                    <small>错误题数</small>
+                    <strong class="text-danger" ng-bind="result.wrong"></strong>
+                </div>
+                <div class="qj-result-item">
+                    <small>正确率</small>
+                    <strong><span ng-bind="result.correctRate"></span><em>%</em></strong>
+                </div>
+            </div>
+            <a class="qj-btn qj-btn-primary" href="javascript:void(0);" ng-click="viewWrong()">
+                查看错题 <i class="fa fa-arrow-right"></i>
+            </a>
+            <a class="qj-btn qj-btn-ghost" href="#!/practice-list" style="margin-left: 10px;">继续练习</a>
+        </div>
+
+        <div class="qj-result-card" ng-show="paper != null">
+            <span class="qj-chip qj-chip-ink"><i class="fa fa-file-text-o"></i> 考试已提交</span>
+            <p style="margin: 18px 0 6px; color: var(--qj-muted); font-size: 13px;">本次考试成绩</p>
+            <div class="qj-result-score">
+                <span ng-bind="paper.score"></span><span>分</span>
+            </div>
+            <p style="color: var(--qj-muted); font-size: 13px;">
+                客观题（选择题）已自动判分并计入得分；
+                <span ng-show="paper.checked != 'true'">主观题需要老师批改，最终成绩以批改结果为准。</span>
+                <span ng-show="paper.checked == 'true'">本卷已全部批改，成绩即为最终成绩。</span>
+            </p>
+            <a class="qj-btn qj-btn-primary" href="javascript:void(0);" ng-click="viewWrongs()">
+                查看错题本 <i class="fa fa-bookmark-o"></i>
+            </a>
+            <a class="qj-btn qj-btn-ghost" href="#!/record-list" style="margin-left: 10px;">查看考试记录 <i class="fa fa-arrow-right"></i></a>
+        </div>
+    </div>
+</div>

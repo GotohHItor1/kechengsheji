@@ -1,0 +1,58 @@
+<div id="papers">
+    <div class="qj-wrap">
+        <div class="qj-page-head">
+            <div>
+                <span class="qj-eyebrow"><i></i> 错题本</span>
+                <h1 class="page-title">我的错题</h1>
+                <p class="page-subtitle">练习与考试中的错题会自动归集在这里，点击查看正确答案与解析。</p>
+            </div>
+            <span class="qj-chip qj-chip-ink"><i class="fa fa-bookmark-o"></i> 自动收录</span>
+        </div>
+
+        <div class="dataTables_wrapper form-inline dt-bootstrap" st-table="wrongs" st-pipe="callServer">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-hover dataTable" role="grid">
+                        <thead>
+                        <tr role="row">
+                            <th>题目名称</th>
+                            <th>所属试卷</th>
+                            <th>类型</th>
+                            <th>我的作答</th>
+                            <th>正确答案</th>
+                            <th style="width: 140px;"></th>
+                        </tr>
+                        </thead>
+                        <tbody ng-show="!isLoading">
+                        <tr st-select-row="row" st-select-mode="multiple" ng-repeat="row in wrongs" role="row">
+                            <td><strong ng-bind="row.title"></strong></td>
+                            <td ng-bind="row.paperName || '—'"></td>
+                            <td><span class="qj-chip qj-chip-amber" ng-bind="row.type"></span></td>
+                            <td ng-bind="showAnswer(row.answer)"></td>
+                            <td><strong class="text-success" ng-bind="showAnswer(row.rightAnswer)"></strong></td>
+                            <td>
+                                <a class="btn btn-info btn-sm" href="javascript:void(0);" ng-click="info(row)">查看解析</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                        <tbody ng-show="isLoading">
+                        <tr role="row">
+                            <td class="text-center" colspan="12"><h4>加载中 …</h4></td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="12" class="text-center">
+                                <div st-pagination="" st-items-by-page="10" st-template="components/wrongs/wrongs.pagination.html"></div>
+                            </td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                    <div class="qj-empty" ng-show="wrongs==null && !isLoading">
+                        <i class="fa fa-smile-o"></i>还没有错题，继续保持
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

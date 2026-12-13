@@ -1,0 +1,63 @@
+<div id="papers">
+    <div class="qj-wrap">
+        <div class="qj-page-head">
+            <div>
+                <span class="qj-eyebrow"><i></i> 考试记录</span>
+                <h1 class="page-title">我的考试记录</h1>
+                <p class="page-subtitle">查看历史考试、批改状态与成绩，未批改的答卷会在老师阅卷后更新。</p>
+            </div>
+            <span class="qj-chip qj-chip-ink"><i class="fa fa-history"></i> 全部记录</span>
+        </div>
+
+        <div class="dataTables_wrapper form-inline dt-bootstrap" st-table="myPapers" st-pipe="callServerMy">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-hover dataTable" role="grid">
+                        <thead>
+                        <tr role="row">
+                            <th>考试名称</th>
+                            <th>考试时间</th>
+                            <th>考试类型</th>
+                            <th>考试人</th>
+                            <th>得分</th>
+                            <th style="width: 120px;"></th>
+                        </tr>
+                        </thead>
+                        <tbody ng-show="!isMyLoading">
+                        <tr st-select-row="row" st-select-mode="multiple" ng-repeat="row in myPapers" role="row">
+                            <td><strong ng-bind="row.paperName"></strong></td>
+                            <td ng-bind="row.answerTime"></td>
+                            <td>
+                                <span class="qj-chip" ng-show="row.type=='official'">正式考试</span>
+                                <span class="qj-chip qj-chip-amber" ng-show="row.type=='simulate'">模拟考试</span>
+                                <span class="qj-chip qj-chip-ink" ng-show="row.type=='practice'">在线练习</span>
+                            </td>
+                            <td ng-bind="row.answerUser"></td>
+                            <td><strong ng-bind="row.score == null ? '—' : row.score"></strong></td>
+                            <td>
+                                <a class="btn btn-info btn-sm" href="javascript:void(0);" ng-click="info(row)" ng-show="row.checked == 'true'">查看</a>
+                                <span class="qj-chip qj-chip-amber" ng-show="row.checked == 'false'">待批改</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                        <tbody ng-show="isMyLoading">
+                        <tr role="row">
+                            <td class="text-center" colspan="12"><h4>加载中 …</h4></td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="12" class="text-center">
+                                <div st-pagination="" st-items-by-page="10" st-template="components/recordList/recordList.pagination.html"></div>
+                            </td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                    <div class="qj-empty" ng-show="myPapers==null && !isMyLoading">
+                        <i class="fa fa-inbox"></i>还没有考试记录，去参加一场考试吧
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

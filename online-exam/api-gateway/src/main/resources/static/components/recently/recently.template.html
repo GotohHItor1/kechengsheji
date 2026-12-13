@@ -1,0 +1,54 @@
+<div id="papers">
+    <div class="qj-wrap">
+        <div class="qj-page-head">
+            <div>
+                <span class="qj-eyebrow"><i></i> 考试中心</span>
+                <h1 class="page-title">最近发布的考试</h1>
+                <p class="page-subtitle">选择一场正在开放的考试开始作答，时间与试卷信息以列表为准。</p>
+            </div>
+            <span class="qj-chip qj-chip-ink"><i class="fa fa-clock-o"></i> 实时更新</span>
+        </div>
+
+        <div class="dataTables_wrapper form-inline dt-bootstrap" st-table="papers" st-pipe="callServerRecently">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-hover dataTable" role="grid">
+                        <thead>
+                        <tr role="row">
+                            <th>考试名称</th>
+                            <th>开始时间</th>
+                            <th>结束时间</th>
+                            <th style="width: 120px;"></th>
+                        </tr>
+                        </thead>
+                        <tbody ng-show="!isRecentlyLoading">
+                        <tr st-select-row="row" st-select-mode="multiple" ng-repeat="row in recentlyPapers" role="row">
+                            <td><strong ng-bind="row.name"></strong></td>
+                            <td ng-bind="row.startTime"></td>
+                            <td ng-bind="row.endTime"></td>
+                            <td>
+                                <a class="btn btn-success btn-sm" href="javascript:void(0);" ng-click="join(row)">参加考试</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                        <tbody ng-show="isRecentlyLoading">
+                        <tr role="row">
+                            <td class="text-center" colspan="12"><h4>加载中 …</h4></td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="12" class="text-center">
+                                <div st-pagination="" st-items-by-page="10" st-template="components/recently/recentlyPapers.pagination.html"></div>
+                            </td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                    <div class="qj-empty" ng-show="recentlyPapers==null && !isRecentlyLoading">
+                        <i class="fa fa-inbox"></i>暂时没有正在开放的考试
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
